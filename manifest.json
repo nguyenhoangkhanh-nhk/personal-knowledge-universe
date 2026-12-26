@@ -1,0 +1,12 @@
+{
+  "name": "Knowledge Universe",
+  "short_name": "Knowledge",
+  "description": "Vũ trụ tri thức cá nhân",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080c19",
+  "theme_color": "#090d1d"
+}

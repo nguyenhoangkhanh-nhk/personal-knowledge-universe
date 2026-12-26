@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d1d">
+  <meta name="description" content="Vũ trụ tri thức cá nhân — nơi kiến thức kết nối và ý tưởng được khám phá.">
+  <title>Knowledge Universe</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">✧</span><span>KNOWLEDGE<span class="brand-light"> UNIVERSE</span></span></a>
+    <div class="top-actions"><span class="local-status"><i></i> Lưu trên thiết bị</span><button class="icon-button" id="themeHint" aria-label="Thông tin">?</button></div>
+  </header>
+  <main class="shell">
+    <section class="welcome">
+      <div><p class="eyebrow">KHÔNG GIAN CỦA RIÊNG BẠN</p><h1>Xin chào, <span>nhà khám phá.</span></h1><p class="subhead">Mỗi điều bạn biết đều có thể mở ra một thế giới mới.</p></div>
+      <div class="date-chip"><span class="pulse"></span><span id="todayLabel">HÔM NAY</span></div>
+    </section>
+    <section class="universe-panel panel">
+      <div class="section-heading"><div><p class="eyebrow">BẢN ĐỒ TRI THỨC</p><h2>Vũ trụ của bạn</h2></div><span class="tiny-label">KHỞI TẠO</span></div>
+      <div class="universe-art" aria-label="Minh họa các ý tưởng kết nối">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
+        <div class="core"><span>✧</span><small>YOU</small></div>
+        <span class="star star-a"></span><span class="star star-b"></span><span class="star star-c"></span><span class="star star-d"></span>
+        <div class="node node-a"><b>✦</b><span>Ý tưởng</span></div><div class="node node-b"><b>◈</b><span>Kiến thức</span></div><div class="node node-c"><b>⌘</b><span>Khám phá</span></div><div class="node node-d"><b>◎</b><span>Ký ức</span></div>
+        <svg class="connections" viewBox="0 0 600 270" preserveAspectRatio="none" aria-hidden="true"><path d="M300 135 L125 62 M300 135 L480 58 M300 135 L115 218 M300 135 L490 210"/></svg>
+      </div>
+      <div class="universe-foot"><span><strong id="ideaCount">0</strong> ý tưởng đã lưu</span><span class="muted">Vũ trụ bắt đầu từ một ý tưởng.</span></div>
+    </section>
+    <section class="quick-grid">
+      <button class="action-card primary-action" id="newIdea"><span class="action-icon">＋</span><span><b>Ghi lại ý tưởng</b><small>Lưu một điều vừa lóe lên</small></span><span class="arrow">↗</span></button>
+      <button class="action-card" id="explore"><span class="action-icon violet">✧</span><span><b>Khám phá hôm nay</b><small>Một câu hỏi để suy ngẫm</small></span><span class="arrow">↗</span></button>
+    </section>
+    <section class="content-section">
+      <div class="section-heading"><div><p class="eyebrow">DÒNG CHẢY SUY NGHĨ</p><h2>Không gian của bạn</h2></div><span class="tiny-label" id="savedCount">0 GHI CHÉP</span></div>
+      <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Tìm trong những điều bạn đã lưu..." aria-label="Tìm ghi chép"></div>
+      <div id="notesList" class="notes-list"><div class="empty-state"><div class="empty-symbol">✧</div><b>Vũ trụ đang chờ ý tưởng đầu tiên</b><p>Hãy lưu một câu hỏi, kiến thức hoặc suy nghĩ của bạn.</p><button class="text-button" id="emptyAdd">＋ Tạo ghi chép đầu tiên</button></div></div>
+    </section>
+    <section class="question-card panel"><p class="eyebrow">MỘT CÂU HỎI NHỎ</p><p class="question" id="dailyQuestion">Nếu hai lĩnh vực tưởng chừng không liên quan có thể kết nối, chúng sẽ tạo ra điều gì?</p><button id="newQuestion" class="text-button">Đổi câu hỏi <span>↗</span></button></section>
+    <footer><span>KNOWLEDGE UNIVERSE</span><span>Phiên bản khởi đầu · Dữ liệu lưu cục bộ</span></footer>
+  </main>
+  <dialog id="ideaDialog" class="idea-dialog">
+    <form method="dialog" id="ideaForm">
+      <div class="dialog-head"><div><p class="eyebrow">THÊM VÀO VŨ TRỤ</p><h2>Ghi lại một ý tưởng</h2></div><button class="icon-button" value="cancel" aria-label="Đóng">×</button></div>
+      <label for="ideaTitle">Tiêu đề</label><input id="ideaTitle" maxlength="90" placeholder="Điều gì đang khiến bạn tò mò?" required>
+      <label for="ideaBody">Mô tả <span class="muted">(không bắt buộc)</span></label><textarea id="ideaBody" rows="4" maxlength="1200" placeholder="Viết suy nghĩ, câu hỏi hoặc điều bạn vừa học được..."></textarea>
+      <div class="dialog-actions"><button class="secondary-button" value="cancel">Để sau</button><button class="save-button" id="saveIdea" value="default">Lưu ý tưởng <span>✧</span></button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
